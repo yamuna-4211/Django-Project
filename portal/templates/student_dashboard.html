@@ -1,0 +1,45 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        padding: 40px;
+        text-align: center;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+
+    a {
+        display: inline-block;
+        margin: 12px 0;
+        padding: 10px 20px;
+        background-color: #4e73df;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    a:hover {
+        background-color: #2e59d9;
+        transform: translateY(-2px);
+    }
+
+    a:last-child {
+        background-color: #e74a3b;
+    }
+
+    a:last-child:hover {
+        background-color: #c0392b;
+    }
+</style>
+
+<h2>Student Dashboard</h2>
+
+<a href="{% url 'results' %}">View Results</a><br>
+<a href="{% url 'payment' %}">Make Payment</a><br>
+<a href="{% url 'logout' %}">Logout</a>

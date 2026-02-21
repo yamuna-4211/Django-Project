@@ -1,0 +1,80 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        padding: 30px;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        margin-top: 30px;
+        color: #34495e;
+        border-bottom: 2px solid #4e73df;
+        padding-bottom: 5px;
+    }
+
+    p {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        margin: 8px 0;
+    }
+
+    a {
+        text-decoration: none;
+        color: #4e73df;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #2e59d9;
+    }
+
+    .logout-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 15px;
+        background: #e74a3b;
+        color: white;
+        border-radius: 5px;
+    }
+
+    .logout-btn:hover {
+        background: #c0392b;
+    }
+</style>
+
+<h2>Admin Dashboard</h2>
+
+<h3>All Users</h3>
+
+{% for u in users %}
+    <p>
+        <a href="/admin/auth/user/{{ u.id }}/change/">
+            {{ u.username }}
+        </a>
+    </p>
+{% empty %}
+    <p>No users found.</p>
+{% endfor %}
+
+<a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+<h3>All Results</h3>
+{% for r in results %}
+    <p>{{ r.student }} - {{ r.subject }} - {{ r.marks }}</p>
+{% empty %}
+    <p>No results added.</p>
+{% endfor %}
+
+<h3>All Payments</h3>
+{% for p in payments %}
+    <p>{{ p.student }} - ₹{{ p.amount }}</p>
+{% empty %}
+    <p>No payments yet.</p>
+{% endfor %}

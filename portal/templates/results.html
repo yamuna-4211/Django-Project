@@ -1,0 +1,57 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        padding: 40px;
+        text-align: center;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    a {
+        display: inline-block;
+        margin-bottom: 25px;
+        padding: 8px 18px;
+        background-color: #4e73df;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    a:hover {
+        background-color: #2e59d9;
+        transform: translateY(-2px);
+    }
+
+    p {
+        background: white;
+        padding: 12px 20px;
+        margin: 10px auto;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    p:last-child {
+        color: #777;
+        font-style: italic;
+    }
+</style>
+
+<h2>Your Results</h2>
+
+<a href="{% url 'student_dashboard' %}">Back</a><br><br>
+
+{% for r in results %}
+    <p>{{ r.subject }} - {{ r.marks }}</p>
+{% empty %}
+    <p>No results available.</p>
+{% endfor %}

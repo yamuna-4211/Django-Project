@@ -1,0 +1,47 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        padding: 40px;
+        text-align: center;
+    }
+
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        background: white;
+        display: inline-block;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    a {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #e74a3b;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    a:hover {
+        background-color: #c0392b;
+        transform: translateY(-2px);
+    }
+</style>
+
+<h2>Faculty Dashboard</h2>
+
+<p>Faculty can manage student results here.</p>
+<a href="{% url 'add_result' %}">Add Result</a><br>
+<a href="{% url 'logout' %}">Logout</a>
